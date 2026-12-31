@@ -111,14 +111,20 @@ class LocalCard extends HTMLElement {
     super();
     this.attachShadow({mode:'open'}).innerHTML=`<style>
     :host{display:block;color:var(--primary-text-color);font:14px system-ui}
-    ha-card{display:block;overflow:hidden}
+    ha-card{display:block;overflow:hidden;background:var(--ha-card-background,var(--card-background-color));container-type:inline-size}
     header{position:relative;display:flex;align-items:center;padding:0 12px;gap:10px;height:90px;background:var(--card-background-color)}
     .plain{height:60px}.scene{position:absolute;inset:0;width:100%;height:90px}
+    @container (max-width:380px){
+      .scene{mask-image:linear-gradient(to right,transparent 28%,#000 68%)}
+      header .title{max-width:44%}
+    }
     .badge{display:grid;place-items:center;position:relative;width:40px;height:40px;border-radius:50%;background:#71bba642;color:#289078;flex:none}
     .title{position:relative;max-width:49%;min-width:0}
     b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
     .pill{display:inline-block;margin-top:4px;padding:2px 8px;font-size:12px;border-radius:12px;background:#8192a42e}
     .bad{background:#e5715726;color:var(--error-color,#c45236)}
+    .night .bad{color:#ffb1a6;background:#451d26}
+    .night article a{color:#85e0d3}
     article{margin:12px;padding:12px;border-radius:10px;background:color-mix(in srgb,currentColor 5%,transparent);line-height:1.55;overflow-wrap:anywhere}
     button,a{margin-left:auto;background:transparent;color:inherit;border:0;cursor:pointer;font:inherit}
     a{display:block;color:var(--primary-color,#288672);margin-top:5px}
@@ -146,8 +152,10 @@ class LocalCard extends HTMLElement {
     <span class="pill ${['prohibited','closed'].includes(entity?.state)?'bad':''}">${esc(state)}</span></div>
     ${this.mini?`<button aria-expanded="${!!this.open}" aria-label="${esc(title)}">${this.open?'−':'+'}</button>`:''}</header>
     ${compact?'':`<article>${details}<a href="https://www.risque-prevention-incendie.fr/13/" rel="noopener noreferrer" target="_blank">Préfecture · Bouches-du-Rhône ↗</a></article>`}`;
-    if(html===this.previous)return;
+    if(html===this.previous&&this.dark===dark)return;
+    this.dark=dark;
     this.previous=html;
+    this.card.classList.toggle("night",!!dark);
     this.card.innerHTML=html;
   }
 }

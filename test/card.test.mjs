@@ -15,7 +15,7 @@ test('charter, same content, redraw and scroll', () => {
   class Element {
     attachShadow() {
       const card = {
-        scrollTop: 16,
+        scrollTop: 16, classList: { toggle() {} },
         addEventListener() {},
         set innerHTML(html) { this.html = html; writes++; },
       };
