@@ -13,5 +13,6 @@
   mere idea or feature issue.
 - Keep history clean and linear: small, focused commits, one logical change each.
 - `main` is protected by a ruleset: **squash-merge only**, the commit message is the PR
-  **title + description** (not the commit list, so the screenshots bot's `[skip ci]` never
+  **title + description** (not the commit list, so the screenshots bot commits stay on the PR branch).
+
 Follow juju35/homeassistant-projects docs/NEW-PROJECT.md. Keep the public data adapter in forets_france/data.py read-only and bound requests. Never infer permission from missing information. Run pytest, ruff, node --test test/*.test.mjs and scripts/screenshots.py. Update manifest, const.py, card version and CHANGELOG together.
