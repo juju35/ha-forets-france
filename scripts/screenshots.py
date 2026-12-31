@@ -18,7 +18,7 @@ with sync_playwright() as pw:
         page.locator("svg").screenshot(path=str(root / "brand/icon.png"), omit_background=True)
     page.set_content(
         '<meta charset="utf-8">'
-        '<style>body{margin:0}ha-card{border-radius:14px;background:var(--card-background-color)}</style><main></main>'
+        "<style>body{margin:0}ha-card{border-radius:14px;background:var(--card-background-color)}</style><main></main>"
     )
     page.add_script_tag(path=str(root / "frontend" / f"{slug}-card.js"))
     for mini in (False, True):
