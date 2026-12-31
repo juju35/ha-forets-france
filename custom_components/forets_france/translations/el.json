@@ -9,7 +9,7 @@
       }
     },
     "abort": {
-      "already_configured": "This location is already configured."
+      "already_configured": "Η τοποθεσία έχει ήδη προστεθεί."
     }
   },
   "entity": {

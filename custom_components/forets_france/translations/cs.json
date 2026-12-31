@@ -9,7 +9,7 @@
       }
     },
     "abort": {
-      "already_configured": "This location is already configured."
+      "already_configured": "Místo je již přidáno."
     }
   },
   "entity": {
