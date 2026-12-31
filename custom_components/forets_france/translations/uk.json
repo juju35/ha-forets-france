@@ -1,0 +1,25 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Forest Access France",
+        "data": {
+          "place": "Місце"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This location is already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "state": {
+          "permitted": "Дозволено",
+          "prohibited": "Заборонено"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Forest Access France",
+        "data": {
+          "place": "Vieta"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This location is already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "state": {
+          "permitted": "Atļauts",
+          "prohibited": "Aizliegts"
+        }
+      }
+    }
+  }
+}

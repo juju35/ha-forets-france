@@ -1,0 +1,40 @@
+"""Generate mock screenshots in Chromium."""
+
+import os
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+root = next(Path("custom_components").glob("*/manifest.json")).parent
+slug = root.name.replace("_", "-")
+Path("screenshots").mkdir(exist_ok=True)
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
+    page = browser.new_page(viewport={"width": 420, "height": 600})
+    if os.getenv("BUILD_ICON"):
+        page.set_content(
+            "<style>body{margin:0}svg{width:256px;height:256px}</style>" + (root / "brand/icon.svg").read_text()
+        )
+        page.locator("svg").screenshot(path=str(root / "brand/icon.png"), omit_background=True)
+    page.set_content(
+        '<meta charset="utf-8">'
+        '<style>body{margin:0}ha-card{border-radius:14px;background:var(--card-background-color)}</style><main></main>'
+    )
+    page.add_script_tag(path=str(root / "frontend" / f"{slug}-card.js"))
+    for mini in (False, True):
+        for dark in (False, True):
+            tag = slug + ("-mini" if mini else "") + "-card"
+            page.evaluate(
+                """([tag,dark])=>{
+              document.body.style.cssText=dark?'background:#111821;--card-background-color:#202834;--primary-text-color:white':'background:#edf1f4;--card-background-color:white;--primary-text-color:#183432';
+              const el=document.createElement(tag);
+              el.setConfig({entity:'sensor.demo'});
+              const demo={state:'Interdit',attributes:{friendly_name:'Massif démo',valid_on:'2026-08-15'}};
+              el.hass={language:'fr',themes:{darkMode:dark},states:{'sensor.demo':demo},formatEntityState:()=>demo.state};
+              document.querySelector("main").replaceChildren(el);
+            }""",
+                [tag, dark],
+            )
+            name = ("mini" if mini else "card") + ("-dark" if dark else "")
+            page.locator(tag).screenshot(path=f"screenshots/{name}.png")
+    browser.close()
