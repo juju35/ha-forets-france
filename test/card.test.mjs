@@ -64,6 +64,7 @@ test("charter: 90 px header never enlarged, 40 px badge, 10 px tiles, no round h
   assert.match(CSS, /\.banner \{[^}]*height: 90px/);
   assert.match(CSS, /\.banner \.scene \{[^}]*width: max\(100%, \d+px\)/);
   assert.match(CSS, /\.badge \{[^}]*width: 40px; height: 40px/);
+  assert.match(code, /const BADGE = `<svg class="icon" viewBox="0 0 24 24"[^`]*fill="currentColor"/);
   assert.match(CSS, /\.tile \{[^}]*border-radius: 10px/s);
   for (const night of [false, true]) {
     for (const state of ["permitted", "prohibited", "off_season", "unknown"]) {

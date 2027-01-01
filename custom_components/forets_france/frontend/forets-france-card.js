@@ -1,5 +1,5 @@
 (() => {
-const FORETS_FRANCE_CARD_VERSION = '1.0.0';
+const FORETS_FRANCE_CARD_VERSION = '1.0.1';
 // ── Card picker: light previews ──────────────────────────────────────────────
 // Home Assistant's card picker builds a live preview of every card registered with `preview: true`, all at once and
 // with no lazy loading. A preview here is drawn only once it scrolls into view: the picker calls getStubConfig() right
@@ -74,7 +74,8 @@ const DEFAULTS = { illustration: true, illustration_theme: "auto", zoom: true };
 const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)} ↗</a>`;
 const EXPAND = "M10,21V19H6.41L10.91,14.5L9.5,13.09L5,17.59V14H3V21H10M14.5,10.91L19,6.41V10H21V3H14V5H17.59L13.09,9.5L14.5,10.91Z";
 const COLLAPSE = "M19.5,3.09L15,7.59V4H13V11H20V9H16.41L20.91,4.5L19.5,3.09M4,13V15H7.59L3.09,19.5L4.5,20.91L9,16.41V20H11V13H4Z";
-const BADGE = `<svg width="40" height="40" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="20" fill="#14675c"/><path fill="#c6f4a8" d="M20 4 9 20h5L6 31h28l-8-11h5Z"/><path stroke="#ffda97" stroke-width="3" d="M20 30v6"/></svg>`;
+// mdi:pine-tree, in the colour of the state.
+const BADGE = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10,21V18H3L8,13H5L10,8H7L12,3L17,8H14L19,13H16L21,18H14V21H10Z"/></svg>`;
 
 const STRINGS = {
   en: {"ed_title": "Title", "ed_illustration": "Show illustration", "ed_illustration_theme": "Illustration theme", "ed_zoom": "Detail button", "theme_auto": "Automatic (follows the theme)", "theme_day": "Day", "theme_night": "Night", "zoom_in": "Show the full card", "zoom_out": "Back to the compact view", "ed_entity": "Entity", "season": "Access is regulated from 1 June to 30 September.", "unpublished": "Bulletin not available yet"},
@@ -144,6 +145,7 @@ ha-card { display: block; overflow: hidden; position: relative; container: ffcar
   width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center;
   color: var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) 16%, transparent);
 }
+.badge .icon { width: 22px; height: 22px; }
 .titles { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .trow { display: flex; align-items: center; gap: 7px; min-width: 0; }
 .name { font-size: 16px; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
