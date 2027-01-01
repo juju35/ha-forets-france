@@ -3,8 +3,9 @@
     "step": {
       "user": {
         "title": "Forest Access France",
+        "description": "Doar Bouches-du-Rhône. Accesul este reglementat între 1 iunie și 30 septembrie.",
         "data": {
-          "place": "Loc"
+          "place": "Masiv"
         }
       }
     },
@@ -14,10 +15,30 @@
   },
   "entity": {
     "sensor": {
-      "status": {
+      "access": {
+        "name": "Acces astăzi",
         "state": {
           "permitted": "Permis",
-          "prohibited": "Interzis"
+          "prohibited": "Interzis",
+          "off_season": "Nereglementat"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Valabil la"
+          }
+        }
+      },
+      "access_tomorrow": {
+        "name": "Acces mâine",
+        "state": {
+          "permitted": "Permis",
+          "prohibited": "Interzis",
+          "off_season": "Nereglementat"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Valabil la"
+          }
         }
       }
     }

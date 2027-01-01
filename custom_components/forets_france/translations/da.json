@@ -3,8 +3,9 @@
     "step": {
       "user": {
         "title": "Forest Access France",
+        "description": "Kun Bouches-du-Rhône. Adgangen er reguleret fra 1. juni til 30. september.",
         "data": {
-          "place": "Sted"
+          "place": "Massiv"
         }
       }
     },
@@ -14,10 +15,30 @@
   },
   "entity": {
     "sensor": {
-      "status": {
+      "access": {
+        "name": "Adgang i dag",
         "state": {
           "permitted": "Tilladt",
-          "prohibited": "Forbudt"
+          "prohibited": "Forbudt",
+          "off_season": "Ikke reguleret"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Gælder den"
+          }
+        }
+      },
+      "access_tomorrow": {
+        "name": "Adgang i morgen",
+        "state": {
+          "permitted": "Tilladt",
+          "prohibited": "Forbudt",
+          "off_season": "Ikke reguleret"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Gælder den"
+          }
         }
       }
     }

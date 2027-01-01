@@ -1,0 +1,18 @@
+{
+  "entity": {
+    "sensor": {
+      "access": {
+        "default": "mdi:forest",
+        "state": {
+          "prohibited": "mdi:pine-tree-fire"
+        }
+      },
+      "access_tomorrow": {
+        "default": "mdi:forest",
+        "state": {
+          "prohibited": "mdi:pine-tree-fire"
+        }
+      }
+    }
+  }
+}

@@ -3,8 +3,9 @@
     "step": {
       "user": {
         "title": "Forest Access France",
+        "description": "Csak Bouches-du-Rhône. A belépés június 1. és szeptember 30. között szabályozott.",
         "data": {
-          "place": "Hely"
+          "place": "Hegység"
         }
       }
     },
@@ -14,10 +15,30 @@
   },
   "entity": {
     "sensor": {
-      "status": {
+      "access": {
+        "name": "Belépés ma",
         "state": {
           "permitted": "Engedélyezett",
-          "prohibited": "Tilos"
+          "prohibited": "Tilos",
+          "off_season": "Nem szabályozott"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Érvényes"
+          }
+        }
+      },
+      "access_tomorrow": {
+        "name": "Belépés holnap",
+        "state": {
+          "permitted": "Engedélyezett",
+          "prohibited": "Tilos",
+          "off_season": "Nem szabályozott"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Érvényes"
+          }
         }
       }
     }

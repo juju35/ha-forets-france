@@ -3,8 +3,9 @@
     "step": {
       "user": {
         "title": "Forest Access France",
+        "description": "Tylko Bouches-du-Rhône. Dostęp jest regulowany od 1 czerwca do 30 września.",
         "data": {
-          "place": "Miejsce"
+          "place": "Masyw"
         }
       }
     },
@@ -14,10 +15,30 @@
   },
   "entity": {
     "sensor": {
-      "status": {
+      "access": {
+        "name": "Dostęp dzisiaj",
         "state": {
           "permitted": "Dozwolony",
-          "prohibited": "Zabroniony"
+          "prohibited": "Zabroniony",
+          "off_season": "Bez ograniczeń sezonowych"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Ważne w dniu"
+          }
+        }
+      },
+      "access_tomorrow": {
+        "name": "Dostęp jutro",
+        "state": {
+          "permitted": "Dozwolony",
+          "prohibited": "Zabroniony",
+          "off_season": "Bez ograniczeń sezonowych"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Ważne w dniu"
+          }
         }
       }
     }

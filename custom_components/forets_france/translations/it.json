@@ -3,8 +3,9 @@
     "step": {
       "user": {
         "title": "Forest Access France",
+        "description": "Solo Bouches-du-Rhône. L'accesso è regolamentato dal 1º giugno al 30 settembre.",
         "data": {
-          "place": "Luogo"
+          "place": "Massiccio"
         }
       }
     },
@@ -14,10 +15,30 @@
   },
   "entity": {
     "sensor": {
-      "status": {
+      "access": {
+        "name": "Accesso oggi",
         "state": {
           "permitted": "Consentito",
-          "prohibited": "Vietato"
+          "prohibited": "Vietato",
+          "off_season": "Non regolamentato"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Valido il"
+          }
+        }
+      },
+      "access_tomorrow": {
+        "name": "Accesso domani",
+        "state": {
+          "permitted": "Consentito",
+          "prohibited": "Vietato",
+          "off_season": "Non regolamentato"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Valido il"
+          }
         }
       }
     }

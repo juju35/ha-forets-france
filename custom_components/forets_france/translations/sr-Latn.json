@@ -3,8 +3,9 @@
     "step": {
       "user": {
         "title": "Forest Access France",
+        "description": "Samo Bouches-du-Rhône. Pristup je regulisan od 1. juna do 30. septembra.",
         "data": {
-          "place": "Mesto"
+          "place": "Masiv"
         }
       }
     },
@@ -14,10 +15,30 @@
   },
   "entity": {
     "sensor": {
-      "status": {
+      "access": {
+        "name": "Pristup danas",
         "state": {
           "permitted": "Dozvoljeno",
-          "prohibited": "Zabranjeno"
+          "prohibited": "Zabranjeno",
+          "off_season": "Nije regulisano"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Važi dana"
+          }
+        }
+      },
+      "access_tomorrow": {
+        "name": "Pristup sutra",
+        "state": {
+          "permitted": "Dozvoljeno",
+          "prohibited": "Zabranjeno",
+          "off_season": "Nije regulisano"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Važi dana"
+          }
         }
       }
     }

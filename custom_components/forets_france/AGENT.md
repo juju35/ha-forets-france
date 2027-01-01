@@ -1,5 +1,7 @@
 # Forest Access France
 
-The config flow stores only the location ID and title. The read-only sensor polls every 15 minutes. Keep the data adapter bounded and return an unknown state on missing data. The dashboard reads sensor attributes without separate network requests. Keep the source link fixed and escape every public value. Preserve config entry identifiers across upgrades.
+The config entry stores only the id of the massif. `data.py` reads the site (bounded, read-only) and has no state but the copy it keeps; `coordinator.py` decides when to read. One coordinator serves every entry: the bulletin of today, that of tomorrow from 5 pm, nothing out of the season. Never infer a permission from missing information.
 
-Test setup, unload, missing data and date boundaries. Keep the English strings, 22 translation files, frontend version, manifest and changelog aligned. See the repository guide for local checks.
+The dashboard card reads the state, its attributes and the entity translations (`state_attributes` holds the names shown by the card), without any request of its own. Escape every public value. Preserve the unique ids across upgrades.
+
+Keep the 22 translation files, the strings of the card, its version, `const.py`, the manifest and the changelog aligned. See the repository guide for local checks.

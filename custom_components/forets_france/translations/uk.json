@@ -3,8 +3,9 @@
     "step": {
       "user": {
         "title": "Forest Access France",
+        "description": "Лише Буш-дю-Рон. Доступ регулюється з 1 червня до 30 вересня.",
         "data": {
-          "place": "Місце"
+          "place": "Масив"
         }
       }
     },
@@ -14,10 +15,30 @@
   },
   "entity": {
     "sensor": {
-      "status": {
+      "access": {
+        "name": "Доступ сьогодні",
         "state": {
           "permitted": "Дозволено",
-          "prohibited": "Заборонено"
+          "prohibited": "Заборонено",
+          "off_season": "Не регулюється"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Діє"
+          }
+        }
+      },
+      "access_tomorrow": {
+        "name": "Доступ завтра",
+        "state": {
+          "permitted": "Дозволено",
+          "prohibited": "Заборонено",
+          "off_season": "Не регулюється"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Діє"
+          }
         }
       }
     }

@@ -14,9 +14,16 @@
 
 <p align="center"><a href="https://buymeacoffee.com/julienstep9">Buy me a coffee</a> · <a href="https://github.com/juju35/ha-forets-france">Star on GitHub</a></p>
 
-Follow one of 26 forest areas in Bouches-du-Rhône. The sensor reads the [official departmental map](https://www.risque-prevention-incendie.fr/13/) daily bulletin for the current Paris date, every 15 minutes from June through September. It reports the published general status and its date. The codes are specific to this department.
+Can you walk in the Calanques today, and tomorrow? Access to the 25 massifs of **Bouches-du-Rhône**, the only department covered so far.
 
-**Check the official map before travelling.** Local orders, managed exceptions and temporary changes may apply. Missing bulletins, unknown codes, network failures and off-season dates mean unknown. The last update can lag by one polling interval. The integration does not infer access from weather.
+- **Permitted or prohibited today**, as the [prefecture publishes it](https://www.risque-prevention-incendie.fr/13/)
+- **Tomorrow too**, from the evening before, as soon as the bulletin is out
+- **Not regulated** out of the season (1 June to 30 September): nothing is then asked to the site
+- **Nothing is ever inferred**: while the bulletin is not out, the state is unknown, never permitted
+- **One request for all your massifs**, and a bulletin already read is kept until its day is over
+- **Full and mini cards**, 22 languages, diagnostics without the massif
+
+This is the access of the public, not the fire weather index. The official map prevails: check it before you leave.
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
@@ -33,18 +40,44 @@ Copy the integration folder under `custom_components` and restart.
 
 ## Configuration
 
-In Settings → Devices & services add **Forest Access France** and select a location. Repeat for another location.
+In **Settings → Devices & services**, add **Forest Access France** and choose a massif. Repeat for another one.
+
+| Sensor | States |
+|---|---|
+| Access today | `permitted`, `prohibited`, `off_season`; unknown while the bulletin is not out |
+| Access tomorrow | The same, for the next day |
+
+A notification when a massif closes tomorrow:
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: sensor.calanques_access_tomorrow
+    to: prohibited
+actions:
+  - action: notify.notify
+    data:
+      message: The Calanques are closed tomorrow.
+```
 
 ## Dashboard
 
-The integration registers the dashboard module automatically. Select the sensor in the visual editor. Override the title or disable the illustration if needed.
+The card is added to the dashboards by itself. Choose the sensor of today in the visual editor: the card finds the one of tomorrow.
 
 ```yaml
 type: custom:forets-france-card
-entity: sensor.calanques
+entity: sensor.calanques_access_today
 ```
 
-For the compact view use `custom:forets-france-mini-card`. Press + to show details. Mock data below illustrates the layout only.
+`custom:forets-france-mini-card` shows the header alone: a button unfolds the full card, a click elsewhere folds it back.
+
+| Option | Card | Default | Description |
+|---|---|---|---|
+| `entity` | both | | The sensor of today of the massif |
+| `title` | both | name of the massif | Card title |
+| `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
+| `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
+| `zoom` | mini | `true` | The button that unfolds the full card |
 
 | Light | Dark |
 | --- | --- |

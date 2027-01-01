@@ -3,8 +3,9 @@
     "step": {
       "user": {
         "title": "Forest Access France",
+        "description": "Μόνο Bouches-du-Rhône. Η πρόσβαση ρυθμίζεται από 1 Ιουνίου έως 30 Σεπτεμβρίου.",
         "data": {
-          "place": "Τοποθεσία"
+          "place": "Ορεινός όγκος"
         }
       }
     },
@@ -14,10 +15,30 @@
   },
   "entity": {
     "sensor": {
-      "status": {
+      "access": {
+        "name": "Πρόσβαση σήμερα",
         "state": {
           "permitted": "Επιτρέπεται",
-          "prohibited": "Απαγορεύεται"
+          "prohibited": "Απαγορεύεται",
+          "off_season": "Χωρίς ρύθμιση"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Ισχύει στις"
+          }
+        }
+      },
+      "access_tomorrow": {
+        "name": "Πρόσβαση αύριο",
+        "state": {
+          "permitted": "Επιτρέπεται",
+          "prohibited": "Απαγορεύεται",
+          "off_season": "Χωρίς ρύθμιση"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Ισχύει στις"
+          }
         }
       }
     }

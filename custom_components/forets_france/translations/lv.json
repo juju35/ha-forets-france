@@ -3,8 +3,9 @@
     "step": {
       "user": {
         "title": "Forest Access France",
+        "description": "Tikai Bouches-du-Rhône. Piekļuve tiek regulēta no 1. jūnija līdz 30. septembrim.",
         "data": {
-          "place": "Vieta"
+          "place": "Masīvs"
         }
       }
     },
@@ -14,10 +15,30 @@
   },
   "entity": {
     "sensor": {
-      "status": {
+      "access": {
+        "name": "Piekļuve šodien",
         "state": {
           "permitted": "Atļauts",
-          "prohibited": "Aizliegts"
+          "prohibited": "Aizliegts",
+          "off_season": "Netiek regulēts"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Derīgs"
+          }
+        }
+      },
+      "access_tomorrow": {
+        "name": "Piekļuve rīt",
+        "state": {
+          "permitted": "Atļauts",
+          "prohibited": "Aizliegts",
+          "off_season": "Netiek regulēts"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Derīgs"
+          }
         }
       }
     }
