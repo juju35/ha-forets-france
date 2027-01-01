@@ -1,0 +1,46 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Forest Access France",
+        "description": "Pouze Bouches-du-Rhône. Přístup je regulován od 1. června do 30. září.",
+        "data": {
+          "place": "Masiv"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Místo je již přidáno."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "access": {
+        "name": "Přístup dnes",
+        "state": {
+          "permitted": "Povoleno",
+          "prohibited": "Zakázáno",
+          "off_season": "Bez regulace"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Platí dne"
+          }
+        }
+      },
+      "access_tomorrow": {
+        "name": "Přístup zítra",
+        "state": {
+          "permitted": "Povoleno",
+          "prohibited": "Zakázáno",
+          "off_season": "Bez regulace"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Platí dne"
+          }
+        }
+      }
+    }
+  }
+}

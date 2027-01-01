@@ -1,0 +1,46 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Forest Access France",
+        "description": "Bouches-du-Rhône only. Access is regulated from 1 June to 30 September.",
+        "data": {
+          "place": "Massif"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This location is already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "access": {
+        "name": "Access today",
+        "state": {
+          "permitted": "Permitted",
+          "prohibited": "Prohibited",
+          "off_season": "Not regulated"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Valid on"
+          }
+        }
+      },
+      "access_tomorrow": {
+        "name": "Access tomorrow",
+        "state": {
+          "permitted": "Permitted",
+          "prohibited": "Prohibited",
+          "off_season": "Not regulated"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Valid on"
+          }
+        }
+      }
+    }
+  }
+}

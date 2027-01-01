@@ -1,0 +1,46 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Forest Access France",
+        "description": "Apenas Bouches-du-Rhône. O acesso é regulado de 1 de junho a 30 de setembro.",
+        "data": {
+          "place": "Maciço"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Local já configurado."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "access": {
+        "name": "Acesso hoje",
+        "state": {
+          "permitted": "Permitido",
+          "prohibited": "Proibido",
+          "off_season": "Não regulamentado"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Válido em"
+          }
+        }
+      },
+      "access_tomorrow": {
+        "name": "Acesso amanhã",
+        "state": {
+          "permitted": "Permitido",
+          "prohibited": "Proibido",
+          "off_season": "Não regulamentado"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Válido em"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Forest Access France",
+        "description": "Bouches-du-Rhône uniquement. L'accès est réglementé du 1er juin au 30 septembre.",
+        "data": {
+          "place": "Massif"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Ce lieu est déjà configuré."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "access": {
+        "name": "Accès aujourd'hui",
+        "state": {
+          "permitted": "Autorisé",
+          "prohibited": "Interdit",
+          "off_season": "Non réglementé"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Valable le"
+          }
+        }
+      },
+      "access_tomorrow": {
+        "name": "Accès demain",
+        "state": {
+          "permitted": "Autorisé",
+          "prohibited": "Interdit",
+          "off_season": "Non réglementé"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Valable le"
+          }
+        }
+      }
+    }
+  }
+}

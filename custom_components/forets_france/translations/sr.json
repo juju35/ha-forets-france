@@ -1,0 +1,46 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Forest Access France",
+        "description": "Само Bouches-du-Rhône. Приступ је регулисан од 1. јуна до 30. септембра.",
+        "data": {
+          "place": "Масив"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Место је већ додато."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "access": {
+        "name": "Приступ данас",
+        "state": {
+          "permitted": "Дозвољено",
+          "prohibited": "Забрањено",
+          "off_season": "Није регулисано"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Важи дана"
+          }
+        }
+      },
+      "access_tomorrow": {
+        "name": "Приступ сутра",
+        "state": {
+          "permitted": "Дозвољено",
+          "prohibited": "Забрањено",
+          "off_season": "Није регулисано"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Важи дана"
+          }
+        }
+      }
+    }
+  }
+}

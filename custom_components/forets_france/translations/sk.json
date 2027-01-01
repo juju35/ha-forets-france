@@ -1,0 +1,46 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Forest Access France",
+        "description": "Len Bouches-du-Rhône. Prístup je regulovaný od 1. júna do 30. septembra.",
+        "data": {
+          "place": "Masív"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Miesto už je pridané."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "access": {
+        "name": "Prístup dnes",
+        "state": {
+          "permitted": "Povolené",
+          "prohibited": "Zakázané",
+          "off_season": "Bez regulácie"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Platí dňa"
+          }
+        }
+      },
+      "access_tomorrow": {
+        "name": "Prístup zajtra",
+        "state": {
+          "permitted": "Povolené",
+          "prohibited": "Zakázané",
+          "off_season": "Bez regulácie"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Platí dňa"
+          }
+        }
+      }
+    }
+  }
+}

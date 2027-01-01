@@ -1,0 +1,46 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Forest Access France",
+        "description": "Alleen Bouches-du-Rhône. De toegang is geregeld van 1 juni tot 30 september.",
+        "data": {
+          "place": "Massief"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Deze locatie is al ingesteld."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "access": {
+        "name": "Toegang vandaag",
+        "state": {
+          "permitted": "Toegestaan",
+          "prohibited": "Verboden",
+          "off_season": "Niet gereglementeerd"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Geldig op"
+          }
+        }
+      },
+      "access_tomorrow": {
+        "name": "Toegang morgen",
+        "state": {
+          "permitted": "Toegestaan",
+          "prohibited": "Verboden",
+          "off_season": "Niet gereglementeerd"
+        },
+        "state_attributes": {
+          "valid_on": {
+            "name": "Geldig op"
+          }
+        }
+      }
+    }
+  }
+}
