@@ -3,7 +3,7 @@
 from typing import Final
 
 DOMAIN: Final = "forets_france"
-VERSION: Final = "1.0.0"
+VERSION: Final = "1.0.1"
 CONF_PLACE: Final = "place"
 ATTRIBUTION: Final = "Préfecture des Bouches-du-Rhône"
 CARD_FILE: Final = "forets-france-card.js"
