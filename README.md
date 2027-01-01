@@ -21,6 +21,7 @@ Can you walk in the Calanques today, and tomorrow? Access to the 25 massifs of *
 - **Not regulated** out of the season (1 June to 30 September): nothing is then asked to the site
 - **Nothing is ever inferred**: while the bulletin is not out, the state is unknown, never permitted
 - **One request for all your massifs**, and a bulletin already read is kept until its day is over
+- **A header that follows the state**: the sign of the creek is green, red with a chain, or neutral, like the access
 - **Full and mini cards**, 22 languages, diagnostics without the massif
 
 This is the access of the public, not the fire weather index. The official map prevails: check it before you leave.

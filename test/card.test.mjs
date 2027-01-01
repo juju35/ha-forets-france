@@ -66,9 +66,19 @@ test("charter: 90 px header never enlarged, 40 px badge, 10 px tiles, no round h
   assert.match(CSS, /\.badge \{[^}]*width: 40px; height: 40px/);
   assert.match(CSS, /\.tile \{[^}]*border-radius: 10px/s);
   for (const night of [false, true]) {
-    const svg = drawScene({ night, uid: "t1" });
-    assert.doesNotMatch(svg, /radialGradient|undefined|NaN/);
+    for (const state of ["permitted", "prohibited", "off_season", "unknown"]) {
+      const svg = drawScene({ night, uid: "t1", state });
+      assert.doesNotMatch(svg, /radialGradient|undefined|NaN|@/);
+      assert.doesNotMatch(drawScene({ night, uid: "t2", state }), /t1/);
+    }
   }
+});
+
+test("the sign is green only for a permitted access", () => {
+  const { drawScene } = load().window.exposed;
+  const green = (state) => drawScene({ night: false, uid: "t", state }).includes("#2f8f55");
+  assert.equal(green("permitted"), true);
+  for (const state of ["prohibited", "off_season", "unknown", "unavailable"]) assert.equal(green(state), false, state);
 });
 
 const ENTITIES = {
