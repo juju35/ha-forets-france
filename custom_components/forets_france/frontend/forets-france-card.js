@@ -125,11 +125,8 @@ ha-card { display: block; overflow: hidden; position: relative; container: ffcar
 .banner { position: relative; height: 90px; overflow: hidden; display: flex; align-items: center; padding: 0 12px; gap: 10px; }
 .banner .scene { position: absolute; inset: 0 0 auto auto; width: max(100%, 520px); height: 90px; display: block; pointer-events: none; }
 /* On a narrow card, what stands at the left of the scene would pass under the title. */
-@container ffcard (max-width: 480px) {
+@container ffcard (max-width: 499px) {
   .scene .wide { display: none; }
-}
-@container ffcard (max-width: 420px) {
-  .scene .near { transform: translateX(26px); }
 }
 /* It stops above the ground bar, which keeps one plain colour. */
 .banner .scrim {
@@ -264,7 +261,7 @@ function sceneSvg(draw, { night, uid, ...state }) {
   return drawn.get(key).replaceAll("@", uid);
 }
 
-// A creek of the Calanques. The sign follows the access; only a permitted one is green, and only a prohibited one has the chain.
+// A creek of the Calanques, without its islet when a longer text stands in its place. The sign follows the access; only a permitted one is green, and only a prohibited one has the chain.
 function drawCreek({ state }) {
   srand(521);
   const PINE = ["#2f6b4a", "#3f8259", "#5d9f70", "#8cc48f"];
@@ -281,8 +278,8 @@ function drawCreek({ state }) {
     sky: ["#8fd0ec", "#eaf6f2"],
     back: cloud(262, 14, 0.6) + shape("M0 60L60 50L110 56L170 40L226 52L262 60V72H0Z", "#c9d6d8") + rect(0, 58, 520, 26, "#2f9fbf") + shape("M0 64H520V84H0Z", "#3fb8c4") + shape("M0 70H520V84H0Z", "#63d0cc") + line("M214 63h14M252 66h20M300 62h12M338 67h18M290 71h16M232 73h12", "#c9f1ee", 0.9),
     front: shape("M392 82L384 66L392 50L386 38L398 22L412 16L424 4L446 8L460 2L484 10L520 4V82Z", "#efe6d6") + shape("M412 16L424 4L428 30L418 52L424 82H408L410 52L402 40Z", "#d3c5ae") + shape("M460 2L470 26L462 50L474 82H456L450 50L454 24L446 8Z", "#d9ccb6") + shape("M496 7L504 30L496 56L506 82H520V4Z", "#cbbca3") + line("M398 22L402 40M392 50L404 56M432 40L444 46M478 30L490 34M436 62L446 66M480 60L492 64", "#b9a88c", 0.8) +
-    pine(438, 10, 0.42) + pine(480, 12, 0.5) + `<g class="wide">${shape("M246 82L254 66L250 54L262 44L270 34L284 38L292 30L304 42L302 56L312 68L316 82Z", "#eadfcd") + shape("M284 38L292 30L304 42L302 56L312 68L316 82H296L290 62L294 50Z", "#ccbda4") + line("M262 44L268 58M254 66L264 70M282 50L286 64", "#b9a88c", 0.8) + pine(276, 37, 0.5) + pine(296, 41, 0.42)}</g>` +
-      shape("M318 82Q346 72 392 70L400 82Z", "#f4e3bd") + shape("M318 82Q346 74 392 72", "none", 'stroke="#ffffff" stroke-width="1.2" opacity=".8"') + place(352, 69, shape("M-13 0H13L9 5H-9Z", "#ffffff") + shape("M-13 0H13L12 1.6H-12Z", "#2f6f8f") + line("M0 0V-22", "#8a5a33", 1) + shape("M1-21L12-3H1Z", "#fdf7e8") + shape("M-1-18L-9-3H-1Z", "#f0e2c8")) + shape("M398 82Q430 74 462 78T520 72V82Z", "#8a9a5f") + grass(400, 518, 80, "#6f8a4a", 4) + pine(508, 78, 1.06) +
+    pine(438, 10, 0.42) + pine(480, 12, 0.5) + (state === "unknown" ? "" : `<g class="wide">${shape("M246 82L254 66L250 54L262 44L270 34L284 38L292 30L304 42L302 56L312 68L316 82Z", "#eadfcd") + shape("M284 38L292 30L304 42L302 56L312 68L316 82H296L290 62L294 50Z", "#ccbda4") + line("M262 44L268 58M254 66L264 70M282 50L286 64", "#b9a88c", 0.8) + pine(276, 37, 0.5) + pine(296, 41, 0.42)}</g>`) +
+      shape("M318 82Q346 72 392 70L400 82Z", "#f4e3bd") + shape("M318 82Q346 74 392 72", "none", 'stroke="#ffffff" stroke-width="1.2" opacity=".8"') + `<g class="${state === "unknown" ? "wide" : ""}">${place(352, 69, shape("M-13 0H13L9 5H-9Z", "#ffffff") + shape("M-13 0H13L12 1.6H-12Z", "#2f6f8f") + line("M0 0V-22", "#8a5a33", 1) + shape("M1-21L12-3H1Z", "#fdf7e8") + shape("M-1-18L-9-3H-1Z", "#f0e2c8"))}</g>` + shape("M398 82Q430 74 462 78T520 72V82Z", "#8a9a5f") + grass(400, 518, 80, "#6f8a4a", 4) + pine(508, 78, 1.06) +
     chain + sign,
     ground: rect(0, 82, 520, 8, "#b9a27c") + rect(0, 82, 520, 1, "#dcc9a5") + times(40, (i) => disc(6 + i * 13, 86 + (i % 3) - 1, 0.8, "#94805c")),
     moon: [330, 15],
