@@ -26,10 +26,12 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
     page = browser.new_page(viewport={"width": 420, "height": 900})
     if os.getenv("BUILD_ICON"):
-        page.set_content(
-            "<style>body{margin:0}svg{width:256px;height:256px}</style>" + (root / "brand/icon.svg").read_text()
-        )
-        page.locator("svg").screenshot(path=str(root / "brand/icon.png"), omit_background=True)
+        for name, size in (("icon", 256), ("icon@2x", 512)):
+            page.set_content(
+                f"<style>body{{margin:0}}svg{{display:block;width:{size}px;height:{size}px}}</style>"
+                + (root / "brand/icon.svg").read_text()
+            )
+            page.locator("svg").first.screenshot(path=str(root / f"brand/{name}.png"), omit_background=True)
     page.set_content('<meta charset="utf-8"><style>body{margin:0}</style><main></main>')
     # A stand-in for the card of Home Assistant, which paints its own background.
     page.evaluate(

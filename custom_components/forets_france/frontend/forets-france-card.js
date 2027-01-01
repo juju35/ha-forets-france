@@ -1,5 +1,5 @@
 (() => {
-const FORETS_FRANCE_CARD_VERSION = '1.0.1';
+const FORETS_FRANCE_CARD_VERSION = '1.0.2';
 // ── Card picker: light previews ──────────────────────────────────────────────
 // Home Assistant's card picker builds a live preview of every card registered with `preview: true`, all at once and
 // with no lazy loading. A preview here is drawn only once it scrolls into view: the picker calls getStubConfig() right
