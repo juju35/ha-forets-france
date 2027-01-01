@@ -1,5 +1,21 @@
 (() => {
-const FORETS_FRANCE_CARD_VERSION = '1.0.2';
+const FORETS_FRANCE_CARD_VERSION = '1.1.0';
+// `animations: false` stops everything that moves in one card: what the system's reduced motion setting does, for that card
+// alone. Its style sheet stays on the card's shadow root whatever the card draws in it.
+const PL_STILL = `
+  :host, *, *::before, *::after { animation: none !important; transition: none !important; }`;
+let plStillSheet = null;
+const plStill = (card) => {
+  const root = card.shadowRoot;
+  if (!root?.adoptedStyleSheets || !!card._plStill === root.adoptedStyleSheets.includes(plStillSheet)) return;
+  if (!plStillSheet) {
+    plStillSheet = new CSSStyleSheet();
+    plStillSheet.replaceSync(PL_STILL);
+  }
+  const others = root.adoptedStyleSheets.filter((sheet) => sheet !== plStillSheet);
+  root.adoptedStyleSheets = card._plStill ? [...others, plStillSheet] : others;
+};
+
 // ── Card picker: light previews ──────────────────────────────────────────────
 // Home Assistant's card picker builds a live preview of every card registered with `preview: true`, all at once and
 // with no lazy loading. A preview here is drawn only once it scrolls into view: the picker calls getStubConfig() right
@@ -24,6 +40,19 @@ function pickerDefine(tag, Card, options) {
         marks.shift();
         this._plHold = true;
       }
+    }
+
+    setConfig(config) {
+      this._plStill = config?.animations === false;
+      super.setConfig(config);
+      plStill(this);
+    }
+
+    // For a card that only makes its shadow root on its first drawing.
+    attachShadow(init) {
+      const root = super.attachShadow(init);
+      plStill(this);
+      return root;
     }
 
     set hass(hass) {
@@ -70,7 +99,7 @@ function pickerDefine(tag, Card, options) {
 
 const MAIN = "access";
 const TONES = { permitted: "ok", prohibited: "alert", off_season: "idle" };
-const DEFAULTS = { illustration: true, illustration_theme: "auto", zoom: true };
+const DEFAULTS = { illustration: true, animations: true, illustration_theme: "auto", zoom: true };
 const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)} ↗</a>`;
 const EXPAND = "M10,21V19H6.41L10.91,14.5L9.5,13.09L5,17.59V14H3V21H10M14.5,10.91L19,6.41V10H21V3H14V5H17.59L13.09,9.5L14.5,10.91Z";
 const COLLAPSE = "M19.5,3.09L15,7.59V4H13V11H20V9H16.41L20.91,4.5L19.5,3.09M4,13V15H7.59L3.09,19.5L4.5,20.91L9,16.41V20H11V13H4Z";
@@ -78,28 +107,28 @@ const COLLAPSE = "M19.5,3.09L15,7.59V4H13V11H20V9H16.41L20.91,4.5L19.5,3.09M4,13
 const BADGE = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10,21V18H3L8,13H5L10,8H7L12,3L17,8H14L19,13H16L21,18H14V21H10Z"/></svg>`;
 
 const STRINGS = {
-  en: {"ed_title": "Title", "ed_illustration": "Show illustration", "ed_illustration_theme": "Illustration theme", "ed_zoom": "Detail button", "theme_auto": "Automatic (follows the theme)", "theme_day": "Day", "theme_night": "Night", "zoom_in": "Show the full card", "zoom_out": "Back to the compact view", "ed_entity": "Entity", "season": "Access is regulated from 1 June to 30 September.", "unpublished": "Bulletin not available yet"},
-  fr: {"ed_title": "Titre", "ed_illustration": "Afficher l'illustration", "ed_illustration_theme": "Thème de l'illustration", "ed_zoom": "Bouton de détails", "theme_auto": "Automatique (suit le thème)", "theme_day": "Jour", "theme_night": "Nuit", "zoom_in": "Afficher la carte complète", "zoom_out": "Revenir à la vue compacte", "ed_entity": "Entité", "season": "L'accès est réglementé du 1er juin au 30 septembre.", "unpublished": "Bulletin pas encore disponible"},
-  de: {"ed_title": "Titel", "ed_illustration": "Illustration anzeigen", "ed_illustration_theme": "Illustrationsmotiv", "ed_zoom": "Detail-Schaltfläche", "theme_auto": "Automatisch (folgt dem Design)", "theme_day": "Tag", "theme_night": "Nacht", "zoom_in": "Vollständige Karte anzeigen", "zoom_out": "Zurück zur kompakten Ansicht", "ed_entity": "Entität", "season": "Der Zugang ist vom 1. Juni bis 30. September geregelt.", "unpublished": "Bulletin noch nicht verfügbar"},
-  es: {"ed_title": "Título", "ed_illustration": "Mostrar ilustración", "ed_illustration_theme": "Tema de la ilustración", "ed_zoom": "Botón de detalle", "theme_auto": "Automático (sigue el tema)", "theme_day": "Día", "theme_night": "Noche", "zoom_in": "Mostrar la tarjeta completa", "zoom_out": "Volver a la vista compacta", "ed_entity": "Entidad", "season": "El acceso está regulado del 1 de junio al 30 de septiembre.", "unpublished": "Boletín aún no disponible"},
-  it: {"ed_title": "Titolo", "ed_illustration": "Mostra illustrazione", "ed_illustration_theme": "Tema dell'illustrazione", "ed_zoom": "Pulsante dettagli", "theme_auto": "Automatico (segue il tema)", "theme_day": "Giorno", "theme_night": "Notte", "zoom_in": "Mostra la scheda completa", "zoom_out": "Torna alla vista compatta", "ed_entity": "Entità", "season": "L'accesso è regolamentato dal 1º giugno al 30 settembre.", "unpublished": "Bollettino non ancora disponibile"},
-  nl: {"ed_title": "Titel", "ed_illustration": "Illustratie tonen", "ed_illustration_theme": "Illustratiethema", "ed_zoom": "Detailknop", "theme_auto": "Automatisch (volgt het thema)", "theme_day": "Dag", "theme_night": "Nacht", "zoom_in": "Volledige kaart tonen", "zoom_out": "Terug naar compacte weergave", "ed_entity": "Entiteit", "season": "De toegang is geregeld van 1 juni tot 30 september.", "unpublished": "Bulletin nog niet beschikbaar"},
-  pt: {"ed_title": "Título", "ed_illustration": "Mostrar ilustração", "ed_illustration_theme": "Tema da ilustração", "ed_zoom": "Botão de detalhes", "theme_auto": "Automático (segue o tema)", "theme_day": "Dia", "theme_night": "Noite", "zoom_in": "Mostrar cartão completo", "zoom_out": "Voltar à vista compacta", "ed_entity": "Entidade", "season": "O acesso é regulado de 1 de junho a 30 de setembro.", "unpublished": "Boletim ainda não disponível"},
-  pl: {"ed_title": "Tytuł", "ed_illustration": "Pokaż ilustrację", "ed_illustration_theme": "Motyw ilustracji", "ed_zoom": "Przycisk szczegółów", "theme_auto": "Automatyczny (zgodny z motywem)", "theme_day": "Dzień", "theme_night": "Noc", "zoom_in": "Pokaż pełną kartę", "zoom_out": "Wróć do widoku kompaktowego", "ed_entity": "Encja", "season": "Dostęp jest regulowany od 1 czerwca do 30 września.", "unpublished": "Biuletyn jeszcze niedostępny"},
-  ro: {"ed_title": "Titlu", "ed_illustration": "Afișează ilustrația", "ed_illustration_theme": "Tema ilustrației", "ed_zoom": "Buton de detalii", "theme_auto": "Automat (urmează tema)", "theme_day": "Zi", "theme_night": "Noapte", "zoom_in": "Afișează cardul complet", "zoom_out": "Înapoi la vizualizarea compactă", "ed_entity": "Entitate", "season": "Accesul este reglementat între 1 iunie și 30 septembrie.", "unpublished": "Buletin indisponibil încă"},
-  da: {"ed_title": "Titel", "ed_illustration": "Vis illustration", "ed_illustration_theme": "Illustrationstema", "ed_zoom": "Detaljeknap", "theme_auto": "Automatisk (følger temaet)", "theme_day": "Dag", "theme_night": "Nat", "zoom_in": "Vis fuldt kort", "zoom_out": "Tilbage til kompakt visning", "ed_entity": "Entitet", "season": "Adgangen er reguleret fra 1. juni til 30. september.", "unpublished": "Bulletin endnu ikke tilgængelig"},
-  sv: {"ed_title": "Titel", "ed_illustration": "Visa illustration", "ed_illustration_theme": "Illustrationstema", "ed_zoom": "Detaljknapp", "theme_auto": "Automatisk (följer temat)", "theme_day": "Dag", "theme_night": "Natt", "zoom_in": "Visa fullständigt kort", "zoom_out": "Tillbaka till kompakt vy", "ed_entity": "Entitet", "season": "Tillträdet är reglerat från 1 juni till 30 september.", "unpublished": "Bulletinen är inte tillgänglig än"},
-  bg: {"ed_title": "Заглавие", "ed_illustration": "Покажи илюстрация", "ed_illustration_theme": "Тема на илюстрацията", "ed_zoom": "Бутон за подробности", "theme_auto": "Автоматично (следва темата)", "theme_day": "Ден", "theme_night": "Нощ", "zoom_in": "Покажи пълната карта", "zoom_out": "Назад към компактния изглед", "ed_entity": "Обект", "season": "Достъпът се регулира от 1 юни до 30 септември.", "unpublished": "Бюлетинът още не е наличен"},
-  ru: {"ed_title": "Заголовок", "ed_illustration": "Показать иллюстрацию", "ed_illustration_theme": "Тема иллюстрации", "ed_zoom": "Кнопка подробностей", "theme_auto": "Автоматически (следует теме)", "theme_day": "День", "theme_night": "Ночь", "zoom_in": "Показать полную карточку", "zoom_out": "Вернуться к компактному виду", "ed_entity": "Объект", "season": "Доступ регулируется с 1 июня по 30 сентября.", "unpublished": "Бюллетень ещё не опубликован"},
-  uk: {"ed_title": "Заголовок", "ed_illustration": "Показати ілюстрацію", "ed_illustration_theme": "Тема ілюстрації", "ed_zoom": "Кнопка деталей", "theme_auto": "Автоматично (за темою)", "theme_day": "День", "theme_night": "Ніч", "zoom_in": "Показати повну картку", "zoom_out": "Повернутися до компактного вигляду", "ed_entity": "Сутність", "season": "Доступ регулюється з 1 червня до 30 вересня.", "unpublished": "Бюлетень ще не опубліковано"},
-  hu: {"ed_title": "Cím", "ed_illustration": "Illusztráció megjelenítése", "ed_illustration_theme": "Illusztráció témája", "ed_zoom": "Részletek gomb", "theme_auto": "Automatikus (követi a témát)", "theme_day": "Nappal", "theme_night": "Éjszaka", "zoom_in": "Teljes kártya megjelenítése", "zoom_out": "Vissza a kompakt nézethez", "ed_entity": "Entitás", "season": "A belépés június 1. és szeptember 30. között szabályozott.", "unpublished": "A közlemény még nem elérhető"},
-  sk: {"ed_title": "Názov", "ed_illustration": "Zobraziť ilustráciu", "ed_illustration_theme": "Téma ilustrácie", "ed_zoom": "Tlačidlo podrobností", "theme_auto": "Automaticky (podľa témy)", "theme_day": "Deň", "theme_night": "Noc", "zoom_in": "Zobraziť celú kartu", "zoom_out": "Späť na kompaktné zobrazenie", "ed_entity": "Entita", "season": "Prístup je regulovaný od 1. júna do 30. septembra.", "unpublished": "Bulletin zatiaľ nie je dostupný"},
-  cs: {"ed_title": "Název", "ed_illustration": "Zobrazit ilustraci", "ed_illustration_theme": "Motiv ilustrace", "ed_zoom": "Tlačítko podrobností", "theme_auto": "Automaticky (podle motivu)", "theme_day": "Den", "theme_night": "Noc", "zoom_in": "Zobrazit celou kartu", "zoom_out": "Zpět na kompaktní zobrazení", "ed_entity": "Entita", "season": "Přístup je regulován od 1. června do 30. září.", "unpublished": "Bulletin zatím není k dispozici"},
-  sl: {"ed_title": "Naslov", "ed_illustration": "Prikaži ilustracijo", "ed_illustration_theme": "Tema ilustracije", "ed_zoom": "Gumb za podrobnosti", "theme_auto": "Samodejno (sledi temi)", "theme_day": "Dan", "theme_night": "Noč", "zoom_in": "Prikaži celotno kartico", "zoom_out": "Nazaj na kompaktni pogled", "ed_entity": "Entiteta", "season": "Dostop je urejen od 1. junija do 30. septembra.", "unpublished": "Bilten še ni na voljo"},
-  lv: {"ed_title": "Nosaukums", "ed_illustration": "Rādīt ilustrāciju", "ed_illustration_theme": "Ilustrācijas tēma", "ed_zoom": "Detalizācijas poga", "theme_auto": "Automātiski (seko tēmai)", "theme_day": "Diena", "theme_night": "Nakts", "zoom_in": "Rādīt pilnu kartīti", "zoom_out": "Atpakaļ uz kompakto skatu", "ed_entity": "Vienība", "season": "Piekļuve tiek regulēta no 1. jūnija līdz 30. septembrim.", "unpublished": "Biļetens vēl nav pieejams"},
-  el: {"ed_title": "Τίτλος", "ed_illustration": "Εμφάνιση εικονογράφησης", "ed_illustration_theme": "Θέμα εικονογράφησης", "ed_zoom": "Κουμπί λεπτομερειών", "theme_auto": "Αυτόματα (ακολουθεί το θέμα)", "theme_day": "Ημέρα", "theme_night": "Νύχτα", "zoom_in": "Εμφάνιση πλήρους κάρτας", "zoom_out": "Επιστροφή στη συμπαγή προβολή", "ed_entity": "Οντότητα", "season": "Η πρόσβαση ρυθμίζεται από 1 Ιουνίου έως 30 Σεπτεμβρίου.", "unpublished": "Το δελτίο δεν είναι ακόμη διαθέσιμο"},
-  sr: {"ed_title": "Наслов", "ed_illustration": "Прикажи илустрацију", "ed_illustration_theme": "Тема илустрације", "ed_zoom": "Дугме за детаље", "theme_auto": "Аутоматски (прати тему)", "theme_day": "Дан", "theme_night": "Ноћ", "zoom_in": "Прикажи целу картицу", "zoom_out": "Назад на сажети приказ", "ed_entity": "Ентитет", "season": "Приступ је регулисан од 1. јуна до 30. септембра.", "unpublished": "Билтен још није доступан"},
-  "sr-Latn": {"ed_title": "Naslov", "ed_illustration": "Prikaži ilustraciju", "ed_illustration_theme": "Tema ilustracije", "ed_zoom": "Dugme za detalje", "theme_auto": "Automatski (prati temu)", "theme_day": "Dan", "theme_night": "Noć", "zoom_in": "Prikaži celu karticu", "zoom_out": "Nazad na sažeti prikaz", "ed_entity": "Entitet", "season": "Pristup je regulisan od 1. juna do 30. septembra.", "unpublished": "Bilten još nije dostupan"},
+  en: {"ed_title": "Title", "ed_illustration": "Show illustration", "ed_animations": "Animations", "ed_illustration_theme": "Illustration theme", "ed_zoom": "Detail button", "theme_auto": "Automatic (follows the theme)", "theme_day": "Day", "theme_night": "Night", "zoom_in": "Show the full card", "zoom_out": "Back to the compact view", "ed_entity": "Entity", "season": "Access is regulated from 1 June to 30 September.", "unpublished": "Bulletin not available yet"},
+  fr: {"ed_title": "Titre", "ed_illustration": "Afficher l'illustration", "ed_animations": "Animations", "ed_illustration_theme": "Thème de l'illustration", "ed_zoom": "Bouton de détails", "theme_auto": "Automatique (suit le thème)", "theme_day": "Jour", "theme_night": "Nuit", "zoom_in": "Afficher la carte complète", "zoom_out": "Revenir à la vue compacte", "ed_entity": "Entité", "season": "L'accès est réglementé du 1er juin au 30 septembre.", "unpublished": "Bulletin pas encore disponible"},
+  de: {"ed_title": "Titel", "ed_illustration": "Illustration anzeigen", "ed_animations": "Animationen", "ed_illustration_theme": "Illustrationsmotiv", "ed_zoom": "Detail-Schaltfläche", "theme_auto": "Automatisch (folgt dem Design)", "theme_day": "Tag", "theme_night": "Nacht", "zoom_in": "Vollständige Karte anzeigen", "zoom_out": "Zurück zur kompakten Ansicht", "ed_entity": "Entität", "season": "Der Zugang ist vom 1. Juni bis 30. September geregelt.", "unpublished": "Bulletin noch nicht verfügbar"},
+  es: {"ed_title": "Título", "ed_illustration": "Mostrar ilustración", "ed_animations": "Animaciones", "ed_illustration_theme": "Tema de la ilustración", "ed_zoom": "Botón de detalle", "theme_auto": "Automático (sigue el tema)", "theme_day": "Día", "theme_night": "Noche", "zoom_in": "Mostrar la tarjeta completa", "zoom_out": "Volver a la vista compacta", "ed_entity": "Entidad", "season": "El acceso está regulado del 1 de junio al 30 de septiembre.", "unpublished": "Boletín aún no disponible"},
+  it: {"ed_title": "Titolo", "ed_illustration": "Mostra illustrazione", "ed_animations": "Animazioni", "ed_illustration_theme": "Tema dell'illustrazione", "ed_zoom": "Pulsante dettagli", "theme_auto": "Automatico (segue il tema)", "theme_day": "Giorno", "theme_night": "Notte", "zoom_in": "Mostra la scheda completa", "zoom_out": "Torna alla vista compatta", "ed_entity": "Entità", "season": "L'accesso è regolamentato dal 1º giugno al 30 settembre.", "unpublished": "Bollettino non ancora disponibile"},
+  nl: {"ed_title": "Titel", "ed_illustration": "Illustratie tonen", "ed_animations": "Animaties", "ed_illustration_theme": "Illustratiethema", "ed_zoom": "Detailknop", "theme_auto": "Automatisch (volgt het thema)", "theme_day": "Dag", "theme_night": "Nacht", "zoom_in": "Volledige kaart tonen", "zoom_out": "Terug naar compacte weergave", "ed_entity": "Entiteit", "season": "De toegang is geregeld van 1 juni tot 30 september.", "unpublished": "Bulletin nog niet beschikbaar"},
+  pt: {"ed_title": "Título", "ed_illustration": "Mostrar ilustração", "ed_animations": "Animações", "ed_illustration_theme": "Tema da ilustração", "ed_zoom": "Botão de detalhes", "theme_auto": "Automático (segue o tema)", "theme_day": "Dia", "theme_night": "Noite", "zoom_in": "Mostrar cartão completo", "zoom_out": "Voltar à vista compacta", "ed_entity": "Entidade", "season": "O acesso é regulado de 1 de junho a 30 de setembro.", "unpublished": "Boletim ainda não disponível"},
+  pl: {"ed_title": "Tytuł", "ed_illustration": "Pokaż ilustrację", "ed_animations": "Animacje", "ed_illustration_theme": "Motyw ilustracji", "ed_zoom": "Przycisk szczegółów", "theme_auto": "Automatyczny (zgodny z motywem)", "theme_day": "Dzień", "theme_night": "Noc", "zoom_in": "Pokaż pełną kartę", "zoom_out": "Wróć do widoku kompaktowego", "ed_entity": "Encja", "season": "Dostęp jest regulowany od 1 czerwca do 30 września.", "unpublished": "Biuletyn jeszcze niedostępny"},
+  ro: {"ed_title": "Titlu", "ed_illustration": "Afișează ilustrația", "ed_animations": "Animații", "ed_illustration_theme": "Tema ilustrației", "ed_zoom": "Buton de detalii", "theme_auto": "Automat (urmează tema)", "theme_day": "Zi", "theme_night": "Noapte", "zoom_in": "Afișează cardul complet", "zoom_out": "Înapoi la vizualizarea compactă", "ed_entity": "Entitate", "season": "Accesul este reglementat între 1 iunie și 30 septembrie.", "unpublished": "Buletin indisponibil încă"},
+  da: {"ed_title": "Titel", "ed_illustration": "Vis illustration", "ed_animations": "Animationer", "ed_illustration_theme": "Illustrationstema", "ed_zoom": "Detaljeknap", "theme_auto": "Automatisk (følger temaet)", "theme_day": "Dag", "theme_night": "Nat", "zoom_in": "Vis fuldt kort", "zoom_out": "Tilbage til kompakt visning", "ed_entity": "Entitet", "season": "Adgangen er reguleret fra 1. juni til 30. september.", "unpublished": "Bulletin endnu ikke tilgængelig"},
+  sv: {"ed_title": "Titel", "ed_illustration": "Visa illustration", "ed_animations": "Animationer", "ed_illustration_theme": "Illustrationstema", "ed_zoom": "Detaljknapp", "theme_auto": "Automatisk (följer temat)", "theme_day": "Dag", "theme_night": "Natt", "zoom_in": "Visa fullständigt kort", "zoom_out": "Tillbaka till kompakt vy", "ed_entity": "Entitet", "season": "Tillträdet är reglerat från 1 juni till 30 september.", "unpublished": "Bulletinen är inte tillgänglig än"},
+  bg: {"ed_title": "Заглавие", "ed_illustration": "Покажи илюстрация", "ed_animations": "Анимации", "ed_illustration_theme": "Тема на илюстрацията", "ed_zoom": "Бутон за подробности", "theme_auto": "Автоматично (следва темата)", "theme_day": "Ден", "theme_night": "Нощ", "zoom_in": "Покажи пълната карта", "zoom_out": "Назад към компактния изглед", "ed_entity": "Обект", "season": "Достъпът се регулира от 1 юни до 30 септември.", "unpublished": "Бюлетинът още не е наличен"},
+  ru: {"ed_title": "Заголовок", "ed_illustration": "Показать иллюстрацию", "ed_animations": "Анимации", "ed_illustration_theme": "Тема иллюстрации", "ed_zoom": "Кнопка подробностей", "theme_auto": "Автоматически (следует теме)", "theme_day": "День", "theme_night": "Ночь", "zoom_in": "Показать полную карточку", "zoom_out": "Вернуться к компактному виду", "ed_entity": "Объект", "season": "Доступ регулируется с 1 июня по 30 сентября.", "unpublished": "Бюллетень ещё не опубликован"},
+  uk: {"ed_title": "Заголовок", "ed_illustration": "Показати ілюстрацію", "ed_animations": "Анімації", "ed_illustration_theme": "Тема ілюстрації", "ed_zoom": "Кнопка деталей", "theme_auto": "Автоматично (за темою)", "theme_day": "День", "theme_night": "Ніч", "zoom_in": "Показати повну картку", "zoom_out": "Повернутися до компактного вигляду", "ed_entity": "Сутність", "season": "Доступ регулюється з 1 червня до 30 вересня.", "unpublished": "Бюлетень ще не опубліковано"},
+  hu: {"ed_title": "Cím", "ed_illustration": "Illusztráció megjelenítése", "ed_animations": "Animációk", "ed_illustration_theme": "Illusztráció témája", "ed_zoom": "Részletek gomb", "theme_auto": "Automatikus (követi a témát)", "theme_day": "Nappal", "theme_night": "Éjszaka", "zoom_in": "Teljes kártya megjelenítése", "zoom_out": "Vissza a kompakt nézethez", "ed_entity": "Entitás", "season": "A belépés június 1. és szeptember 30. között szabályozott.", "unpublished": "A közlemény még nem elérhető"},
+  sk: {"ed_title": "Názov", "ed_illustration": "Zobraziť ilustráciu", "ed_animations": "Animácie", "ed_illustration_theme": "Téma ilustrácie", "ed_zoom": "Tlačidlo podrobností", "theme_auto": "Automaticky (podľa témy)", "theme_day": "Deň", "theme_night": "Noc", "zoom_in": "Zobraziť celú kartu", "zoom_out": "Späť na kompaktné zobrazenie", "ed_entity": "Entita", "season": "Prístup je regulovaný od 1. júna do 30. septembra.", "unpublished": "Bulletin zatiaľ nie je dostupný"},
+  cs: {"ed_title": "Název", "ed_illustration": "Zobrazit ilustraci", "ed_animations": "Animace", "ed_illustration_theme": "Motiv ilustrace", "ed_zoom": "Tlačítko podrobností", "theme_auto": "Automaticky (podle motivu)", "theme_day": "Den", "theme_night": "Noc", "zoom_in": "Zobrazit celou kartu", "zoom_out": "Zpět na kompaktní zobrazení", "ed_entity": "Entita", "season": "Přístup je regulován od 1. června do 30. září.", "unpublished": "Bulletin zatím není k dispozici"},
+  sl: {"ed_title": "Naslov", "ed_illustration": "Prikaži ilustracijo", "ed_animations": "Animacije", "ed_illustration_theme": "Tema ilustracije", "ed_zoom": "Gumb za podrobnosti", "theme_auto": "Samodejno (sledi temi)", "theme_day": "Dan", "theme_night": "Noč", "zoom_in": "Prikaži celotno kartico", "zoom_out": "Nazaj na kompaktni pogled", "ed_entity": "Entiteta", "season": "Dostop je urejen od 1. junija do 30. septembra.", "unpublished": "Bilten še ni na voljo"},
+  lv: {"ed_title": "Nosaukums", "ed_illustration": "Rādīt ilustrāciju", "ed_animations": "Animācijas", "ed_illustration_theme": "Ilustrācijas tēma", "ed_zoom": "Detalizācijas poga", "theme_auto": "Automātiski (seko tēmai)", "theme_day": "Diena", "theme_night": "Nakts", "zoom_in": "Rādīt pilnu kartīti", "zoom_out": "Atpakaļ uz kompakto skatu", "ed_entity": "Vienība", "season": "Piekļuve tiek regulēta no 1. jūnija līdz 30. septembrim.", "unpublished": "Biļetens vēl nav pieejams"},
+  el: {"ed_title": "Τίτλος", "ed_illustration": "Εμφάνιση εικονογράφησης", "ed_animations": "Κινούμενα σχέδια", "ed_illustration_theme": "Θέμα εικονογράφησης", "ed_zoom": "Κουμπί λεπτομερειών", "theme_auto": "Αυτόματα (ακολουθεί το θέμα)", "theme_day": "Ημέρα", "theme_night": "Νύχτα", "zoom_in": "Εμφάνιση πλήρους κάρτας", "zoom_out": "Επιστροφή στη συμπαγή προβολή", "ed_entity": "Οντότητα", "season": "Η πρόσβαση ρυθμίζεται από 1 Ιουνίου έως 30 Σεπτεμβρίου.", "unpublished": "Το δελτίο δεν είναι ακόμη διαθέσιμο"},
+  sr: {"ed_title": "Наслов", "ed_illustration": "Прикажи илустрацију", "ed_animations": "Анимације", "ed_illustration_theme": "Тема илустрације", "ed_zoom": "Дугме за детаље", "theme_auto": "Аутоматски (прати тему)", "theme_day": "Дан", "theme_night": "Ноћ", "zoom_in": "Прикажи целу картицу", "zoom_out": "Назад на сажети приказ", "ed_entity": "Ентитет", "season": "Приступ је регулисан од 1. јуна до 30. септембра.", "unpublished": "Билтен још није доступан"},
+  "sr-Latn": {"ed_title": "Naslov", "ed_illustration": "Prikaži ilustraciju", "ed_animations": "Animacije", "ed_illustration_theme": "Tema ilustracije", "ed_zoom": "Dugme za detalje", "theme_auto": "Automatski (prati temu)", "theme_day": "Dan", "theme_night": "Noć", "zoom_in": "Prikaži celu karticu", "zoom_out": "Nazad na sažeti prikaz", "ed_entity": "Entitet", "season": "Pristup je regulisan od 1. juna do 30. septembra.", "unpublished": "Bilten još nije dostupan"},
 };
 
 const CSS = `
@@ -185,6 +214,21 @@ button {
 }
 button:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 
+/* Allowed, the boat sails in. Prohibited, the chain and the sign move. */
+.sail { transform-origin: 352px 74px; }
+.chain { transform-origin: 450px 67px; }
+.board { transform-origin: 0 -33px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sail { animation: ff-sail 12s ease-in-out infinite; }
+  .shim { animation: ff-shim 6s ease-in-out infinite; }
+  .chain { animation: ff-chain 2s ease-in-out infinite; }
+  .board { animation: ff-board 6s ease-in-out infinite; }
+}
+@keyframes ff-sail { 0%, 100% { transform: translateX(-46px) rotate(-2deg); } 45%, 80% { transform: none; } }
+@keyframes ff-shim { 0%, 100% { transform: translateX(-6px); } 50% { transform: translateX(8px); } }
+@keyframes ff-chain { 0%, 100% { transform: scaleY(.82); } 50% { transform: scaleY(1.16); } }
+@keyframes ff-board { 0%, 60%, 100% { transform: none; } 64%, 72%, 80% { transform: rotate(-4deg); } 68%, 76%, 84% { transform: rotate(4deg); } }
+
 @container ffcard (max-width: 340px) {
   .head { max-width: 100%; }
   .banner .scene, .banner .scrim { display: none; }
@@ -269,19 +313,19 @@ function drawCreek({ state }) {
   const PINE = ["#2f6b4a", "#3f8259", "#5d9f70", "#8cc48f"];
   const pine = (x, b, s) => place(x, b, shape("M-2 0Q-1-12-5-22L-2-23Q1-14 2 0Z", "#8a5a3c") + line("M-3-16L6-27M-4-22L-12-29", "#8a5a3c", 1.5) + leaves(-11, -31, 9, PINE) + leaves(7, -31, 10, PINE) + leaves(-2, -36, 10, PINE), s);
   const closed = state === "prohibited";
-  const chain = closed ? line("M424 82V64M476 82V62", "#8a5a33", 3) + line("M424 68Q450 80 476 66", "#d23b2e", 1.8) + line("M424 68Q450 80 476 66", "#ffffff", 1.8, 'stroke-dasharray="4 4" stroke-linecap="butt"') : "";
+  const chain = closed ? line("M424 82V64M476 82V62", "#8a5a33", 3) + `<g class="chain">` + line("M424 68Q450 80 476 66", "#d23b2e", 1.8) + line("M424 68Q450 80 476 66", "#ffffff", 1.8, 'stroke-dasharray="4 4" stroke-linecap="butt"') + "</g>" : "";
   const [colour, mark] = {
     permitted: ["#2f8f55", disc(-1, -28.6, 1.5, "#ffffff") + line("M-1-27L0-23.4L3-20M0-23.4L-3-20M-4-25L-1-26L3-24", "#ffffff", 1.3)],
     prohibited: ["#c8342c", disc(0, -24.5, 5, "#ffffff") + rect(-3.4, -25.6, 6.8, 2.2, "#c8342c")],
     off_season: ["#8a5a33", shape("M0-31L5-24.6H2.6L6-19.6H1V-18H-1V-19.6H-6L-2.6-24.6H-5Z", "#f4ead0")],
   }[state] || ["#6c7884", text(0, -20, 12, "#ffffff", "?")];
-  const sign = place(450, 82, line("M0 0V-30", "#8a5a33", 2.2) + rect(-15, -33, 30, 17, colour, 1.6) + rect(-13.8, -31.8, 27.6, 14.6, "none", 1, 'stroke="#ffffff" stroke-width=".8"') + mark);
+  const sign = place(450, 82, line("M0 0V-30", "#8a5a33", 2.2) + `<g class="${closed ? "board" : ""}">` + rect(-15, -33, 30, 17, colour, 1.6) + rect(-13.8, -31.8, 27.6, 14.6, "none", 1, 'stroke="#ffffff" stroke-width=".8"') + mark + "</g>");
   return {
     sky: ["#8fd0ec", "#eaf6f2"],
-    back: cloud(262, 14, 0.6) + shape("M0 60L60 50L110 56L170 40L226 52L262 60V72H0Z", "#c9d6d8") + rect(0, 58, 520, 26, "#2f9fbf") + shape("M0 64H520V84H0Z", "#3fb8c4") + shape("M0 70H520V84H0Z", "#63d0cc") + line("M214 63h14M252 66h20M300 62h12M338 67h18M290 71h16M232 73h12", "#c9f1ee", 0.9),
+    back: cloud(262, 14, 0.6) + shape("M0 60L60 50L110 56L170 40L226 52L262 60V72H0Z", "#c9d6d8") + rect(0, 58, 520, 26, "#2f9fbf") + shape("M0 64H520V84H0Z", "#3fb8c4") + shape("M0 70H520V84H0Z", "#63d0cc") + `<g class="shim">${line("M214 63h14M252 66h20M300 62h12M338 67h18M290 71h16M232 73h12", "#c9f1ee", 0.9)}</g>`,
     front: shape("M392 82L384 66L392 50L386 38L398 22L412 16L424 4L446 8L460 2L484 10L520 4V82Z", "#efe6d6") + shape("M412 16L424 4L428 30L418 52L424 82H408L410 52L402 40Z", "#d3c5ae") + shape("M460 2L470 26L462 50L474 82H456L450 50L454 24L446 8Z", "#d9ccb6") + shape("M496 7L504 30L496 56L506 82H520V4Z", "#cbbca3") + line("M398 22L402 40M392 50L404 56M432 40L444 46M478 30L490 34M436 62L446 66M480 60L492 64", "#b9a88c", 0.8) +
     pine(438, 10, 0.42) + pine(480, 12, 0.5) + (state === "unknown" ? "" : `<g class="wide">${shape("M246 82L254 66L250 54L262 44L270 34L284 38L292 30L304 42L302 56L312 68L316 82Z", "#eadfcd") + shape("M284 38L292 30L304 42L302 56L312 68L316 82H296L290 62L294 50Z", "#ccbda4") + line("M262 44L268 58M254 66L264 70M282 50L286 64", "#b9a88c", 0.8) + pine(276, 37, 0.5) + pine(296, 41, 0.42)}</g>`) +
-      shape("M318 82Q346 72 392 70L400 82Z", "#f4e3bd") + shape("M318 82Q346 74 392 72", "none", 'stroke="#ffffff" stroke-width="1.2" opacity=".8"') + `<g class="${state === "unknown" ? "wide" : ""}">${place(352, 69, shape("M-13 0H13L9 5H-9Z", "#ffffff") + shape("M-13 0H13L12 1.6H-12Z", "#2f6f8f") + line("M0 0V-22", "#8a5a33", 1) + shape("M1-21L12-3H1Z", "#fdf7e8") + shape("M-1-18L-9-3H-1Z", "#f0e2c8"))}</g>` + shape("M398 82Q430 74 462 78T520 72V82Z", "#8a9a5f") + grass(400, 518, 80, "#6f8a4a", 4) + pine(508, 78, 1.06) +
+      shape("M318 82Q346 72 392 70L400 82Z", "#f4e3bd") + shape("M318 82Q346 74 392 72", "none", 'stroke="#ffffff" stroke-width="1.2" opacity=".8"') + `<g class="${state === "unknown" ? "wide" : ""}"><g class="${state === "permitted" ? "sail" : ""}">${place(352, 69, shape("M-13 0H13L9 5H-9Z", "#ffffff") + shape("M-13 0H13L12 1.6H-12Z", "#2f6f8f") + line("M0 0V-22", "#8a5a33", 1) + shape("M1-21L12-3H1Z", "#fdf7e8") + shape("M-1-18L-9-3H-1Z", "#f0e2c8"))}</g></g>` + shape("M398 82Q430 74 462 78T520 72V82Z", "#8a9a5f") + grass(400, 518, 80, "#6f8a4a", 4) + pine(508, 78, 1.06) +
     chain + sign,
     ground: rect(0, 82, 520, 8, "#b9a27c") + rect(0, 82, 520, 1, "#dcc9a5") + times(40, (i) => disc(6 + i * 13, 86 + (i % 3) - 1, 0.8, "#94805c")),
     moon: [330, 15],
@@ -338,6 +382,7 @@ class Editor extends HTMLElement {
       { name: "entity", required: true, selector: { entity: { filter: { integration: "forets_france", domain: "sensor" } } } },
       { name: "title", selector: { text: {} } },
       { name: "illustration", selector: { boolean: {} } },
+      { name: "animations", selector: { boolean: {} } },
       { name: "illustration_theme", selector: { select: { options: ["auto", "day", "night"].map((value) => ({ value, label: t[`theme_${value}`] })) } } },
       ...(this.mini ? [{ name: "zoom", selector: { boolean: {} } }] : []),
     ];

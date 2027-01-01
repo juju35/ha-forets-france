@@ -130,6 +130,7 @@ entity: sensor.calanques_access_today
 | `entity` | both | | The sensor of today of the massif |
 | `title` | both | name of the massif | Card title |
 | `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
+| `animations` | both | `true` | The boat sails in while the access is allowed; the chain and the sign move while it is prohibited. `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
 | `zoom` | mini | `true` | The button that unfolds the full card |
 
@@ -146,6 +147,13 @@ entity: sensor.calanques_access_today
 | Light | Dark |
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-forets-france/main/screenshots/mini.png" alt="Forest Access Mini" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-forets-france/main/screenshots/mini-dark.png" alt="Forest Access Mini, dark theme" width="380"> |
+
+### Animations
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-forets-france/main/screenshots/allowed.gif" alt="the boat sails in while the access is allowed, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-forets-france/main/screenshots/allowed-dark.gif" alt="the boat sails in while the access is allowed, dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-forets-france/main/screenshots/prohibited.gif" alt="the chain and the sign move while the access is prohibited, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-forets-france/main/screenshots/prohibited-dark.gif" alt="the chain and the sign move while the access is prohibited, dark" width="380"> |
 
 ## How it works
 

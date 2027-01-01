@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 
+from gif import record_gif
 from playwright.sync_api import sync_playwright
 
 root = next(Path("custom_components").glob("*/manifest.json")).parent
@@ -67,5 +68,16 @@ with sync_playwright() as pw:
                 [tag, dark],
             )
             name = ("mini" if mini else "card") + ("-dark" if dark else "")
-            page.locator(tag).screenshot(path=f"screenshots/{name}.png")
+            page.locator(tag).screenshot(path=f"screenshots/{name}.png", animations="disabled")
+            if mini:
+                continue
+            for gif, state, period in (("prohibited", "prohibited", 6000), ("allowed", "permitted", 12000)):
+                page.evaluate(
+                    """([tag,state])=>{
+                  const el=document.querySelector(tag),demo=el.hass.states['sensor.demo'];
+                  el.hass={...el.hass,states:{...el.hass.states,'sensor.demo':{...demo,state}}};
+                }""",
+                    [tag, state],
+                )
+                record_gif(page, tag, gif + ("-dark" if dark else ""), period)
     browser.close()

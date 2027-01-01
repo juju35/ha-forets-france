@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 - 2027-01-01
+
+### Features
+- **The header moves**: the boat sails in while the access is allowed; the chain and the sign move while it is prohibited.
+- **`animations: false`**: stops everything that moves in one card, and keeps its states and its buttons. In YAML and in the visual editor, for the full card and the mini card. The reduced motion setting of the system stops it everywhere.
+
 ## 1.0.2 - 2027-01-01
 
 ### Fixes
