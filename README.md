@@ -12,36 +12,84 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-forets-france/main/custom_components/forets_france/brand/icon.png" alt="Forest Access France" width="120"></p>
 
-<p align="center"><a href="https://buymeacoffee.com/julienstep9">Buy me a coffee</a> · <a href="https://github.com/juju35/ha-forets-france">Star on GitHub</a></p>
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-forets-france">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
 
-Can you walk in the Calanques today, and tomorrow? Access to the 25 massifs of **Bouches-du-Rhône**, the only department covered so far.
+Can you walk in the Calanques today, and tomorrow? Access to the 25 massifs of **Bouches-du-Rhône**, the only department covered so far, as the [prefecture publishes it](https://www.risque-prevention-incendie.fr/13/), with Lovelace cards included.
 
-- **Permitted or prohibited today**, as the [prefecture publishes it](https://www.risque-prevention-incendie.fr/13/)
+[![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-forets-france&category=integration)
+
+| Card | Type | What it shows |
+|---|---|---|
+| [Forest Access](#forest-access) | `custom:forets-france-card` | The access to a massif today and tomorrow |
+| [Forest Access Mini](#forest-access-mini) | `custom:forets-france-mini-card` | The illustrated header, with a zoom to the full card |
+
+| Forest Access | Forest Access Mini |
+|---|---|
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-forets-france/main/screenshots/card-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-forets-france/main/screenshots/card.png" alt="Forest Access card" width="400"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-forets-france/main/screenshots/mini-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-forets-france/main/screenshots/mini.png" alt="Forest Access Mini card" width="380"></picture> |
+
+## Features
+
+- **Permitted or prohibited today**, as the prefecture publishes it
 - **Tomorrow too**, from the evening before, as soon as the bulletin is out
 - **Not regulated** out of the season (1 June to 30 September): nothing is then asked to the site
 - **Nothing is ever inferred**: while the bulletin is not out, the state is unknown, never permitted
-- **One request for all your massifs**, and a bulletin already read is kept until its day is over
-- **A header that follows the state**: the sign of the creek is green, red with a chain, or neutral, like the access
-- **Full and mini cards**, 22 languages, diagnostics without the massif
+- **Several massifs**: one device per massif, one request for all of them
+- **Diagnostics without the massif**
+- **Full and mini cards**, shipped with the integration and added to the dashboards by themselves, with a visual editor
+- French, English, German, Spanish, Italian, Dutch, European Portuguese, Polish, Serbian (Cyrillic and Latin), Romanian, Danish, Swedish, Bulgarian, Russian, Ukrainian, Hungarian, Slovak, Czech, Slovenian, Latvian and Greek
 
-This is the access of the public, not the fire weather index. The official map prevails: check it before you leave.
+### Forest Access
+
+- **A header that follows the state**: the sign of the creek is green, red with a chain, or neutral, like the access
+- The access of today, and that of tomorrow
+
+### Forest Access Mini
+
+- The same header, alone
+- A button unfolds the full card, and folds it back, as does a click anywhere else
+
+> [!IMPORTANT]
+> This is the access of the public, not the fire weather index. The official map prevails: check it before you leave.
+
+## Prerequisites
+
+- Home Assistant 2025.8.0 or newer
+- Outbound access to `www.risque-prevention-incendie.fr`
+- A massif of Bouches-du-Rhône
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
+### Via the Marketplace (recommended)
+
+Click the button below to add the repository directly:
+
 [![Add to the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-forets-france&category=integration)
 
-After the first release, open **Settings → Marketplace → Custom repositories** and add `https://github.com/juju35/ha-forets-france` as **integration**. Install **Forest Access France** and restart Home Assistant.
+Then click **Install** and restart Home Assistant.
 
-### Manual installation
+Or manually:
 
-Copy the integration folder under `custom_components` and restart.
+1. Open **Settings → Marketplace → Add from link** (top right; this needs a GitHub account connected)
+2. Add `https://github.com/juju35/ha-forets-france` — Type: **Integration**
+3. Open **Forest Access France** and click **Install**
+4. Restart Home Assistant
 
+The cards are part of the integration: refresh the browser after the restart.
+
+### Manual
+
+1. Download `forets_france.zip` from the [latest release](https://github.com/juju35/ha-forets-france/releases/latest)
+2. Extract it into `/config/custom_components/forets_france/`
+3. Restart Home Assistant
 <!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
-In **Settings → Devices & services**, add **Forest Access France** and choose a massif. Repeat for another one.
+Go to **Settings → Devices & services → Add integration**, search for **Forest Access France** and choose a massif. Add the integration again for another one.
+
+### Sensors
 
 | Sensor | States |
 |---|---|
@@ -61,16 +109,21 @@ actions:
       message: The Calanques are closed tomorrow.
 ```
 
-## Dashboard
+### Cards
 
-The card is added to the dashboards by itself. Choose the sensor of today in the visual editor: the card finds the one of tomorrow.
+Add the card from the card picker and choose the sensor of today in the visual editor: the card finds the one of tomorrow. In YAML:
 
 ```yaml
 type: custom:forets-france-card
 entity: sensor.calanques_access_today
 ```
 
-`custom:forets-france-mini-card` shows the header alone: a button unfolds the full card, a click elsewhere folds it back.
+```yaml
+type: custom:forets-france-mini-card
+entity: sensor.calanques_access_today
+```
+
+### Options reference
 
 | Option | Card | Default | Description |
 |---|---|---|---|
@@ -80,28 +133,57 @@ entity: sensor.calanques_access_today
 | `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
 | `zoom` | mini | `true` | The button that unfolds the full card |
 
+## Screenshots
+
+### Forest Access
+
 | Light | Dark |
-| --- | --- |
-| ![Full](https://raw.githubusercontent.com/juju35/ha-forets-france/main/screenshots/card.png) | ![Full dark](https://raw.githubusercontent.com/juju35/ha-forets-france/main/screenshots/card-dark.png) |
-| ![Mini](https://raw.githubusercontent.com/juju35/ha-forets-france/main/screenshots/mini.png) | ![Mini dark](https://raw.githubusercontent.com/juju35/ha-forets-france/main/screenshots/mini-dark.png) |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-forets-france/main/screenshots/card.png" alt="Forest Access" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-forets-france/main/screenshots/card-dark.png" alt="Forest Access, dark theme" width="400"> |
 
-## Development
+### Forest Access Mini
 
-Enable debug logging temporarily in configuration.yaml and remove it after troubleshooting.
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-forets-france/main/screenshots/mini.png" alt="Forest Access Mini" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-forets-france/main/screenshots/mini-dark.png" alt="Forest Access Mini, dark theme" width="380"> |
+
+## How it works
+
+The prefecture publishes one bulletin a day for all the massifs. The integration looks for the one of today and, from 5 pm in Paris, for the one of tomorrow, every 15 minutes until it is out. A bulletin already read is kept until its day is over, and read again every hour, as an exceptional closure changes it.
+
+The bulletin is the same for everybody: your massif is sent to nobody.
+
+To debug:
 
 ```yaml
 logger:
+  default: warning
   logs:
     custom_components.forets_france: debug
 ```
 
-Install `requirements_test.txt`, run `pytest` and `node --test test/*.test.mjs`. Generate mock captures with `python scripts/screenshots.py`.
+## Development
 
-[Report a problem](https://github.com/juju35/ha-forets-france/issues) · [Discussions](https://github.com/juju35/homeassistant-projects/discussions)
+```bash
+pip install -r requirements_test.txt
+uvx ruff check .
+uvx ruff format --check .
+pytest
+node --test test/*.test.mjs
+python scripts/screenshots.py   # the captures, with mock data (needs Playwright)
+```
+
+The integration is in `custom_components/forets_france/`, its cards in `custom_components/forets_france/frontend/forets-france-card.js`. The CI runs the tests on the latest Home Assistant and on 2025.8.0, the oldest supported. The **Screenshots** workflow renders the captures on the pull requests: do not commit them by hand.
+
+### Releasing
+
+1. Bump `version` in `custom_components/forets_france/manifest.json`, `VERSION` in `custom_components/forets_france/const.py` and `FORETS_FRANCE_CARD_VERSION` in `custom_components/forets_france/frontend/forets-france-card.js`
+2. Add a `## <version> - <date>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-forets-france/blob/main/CHANGELOG.md)
+3. Merge to `main`, then run the **Release** workflow by hand (`gh workflow run release.yml`)
 
 ## Translations
 
-Home Assistant loads translations for setup and sensor states in 22 languages. Published names and source data retain their original wording.
+The integration and its cards follow the language of Home Assistant; the names of the massifs stay as published. Currently supported:
 
 | Language | Code |
 |---|---|
@@ -109,24 +191,24 @@ Home Assistant loads translations for setup and sensor states in 22 languages. P
 | English | `en` |
 | Deutsch | `de` |
 | Español | `es` |
+| Српски (Serbian, Cyrillic) | `sr` |
+| Srpski (Serbian, Latin) | `sr-Latn` |
 | Italiano | `it` |
 | Nederlands | `nl` |
 | Português (Portugal) | `pt` |
 | Polski | `pl` |
-| Serbian (Cyrillic) | `sr` |
-| Serbian (Latin) | `sr-Latn` |
-| Romanian | `ro` |
-| Danish | `da` |
-| Swedish | `sv` |
-| Bulgarian | `bg` |
-| Russian | `ru` |
-| Ukrainian | `uk` |
-| Hungarian | `hu` |
-| Slovak | `sk` |
-| Czech | `cs` |
-| Slovenian | `sl` |
-| Latvian | `lv` |
-| Greek | `el` |
+| Română | `ro` |
+| Dansk | `da` |
+| Svenska | `sv` |
+| Български | `bg` |
+| Русский | `ru` |
+| Українська | `uk` |
+| Magyar | `hu` |
+| Slovenčina | `sk` |
+| Čeština | `cs` |
+| Slovenščina | `sl` |
+| Latviešu | `lv` |
+| Ελληνικά | `el` |
 
 Contributions for additional languages are welcome!
 
